@@ -10,9 +10,10 @@
 
 ## Session routine
 
-1. Read `dev/backlog/README.md`, then only the file for the task at hand. Its "State" section is the project state. `dev/` holds process notes (backlog, reviews); it is git-ignored, and committed files never link to it.
-2. Load the `fore-dev` skill before running anything.
-3. Do one step (one checkbox). Touch only the files that step lists.
-4. Run `npm run check`, commit, tick the step, update "Next step" in the backlog index, and stop. Start the next step in a new session.
+The routine and the plan layout are the workspace's (`../CLAUDE.md`, loaded automatically in a session here; it is not part of this repository). Only what is particular to this project is listed.
 
-New ideas go in the backlog, not in the current task. Project docs (architecture, ADRs, README) are committed; backlogs, reviews and other process notes go in `dev/`.
+- Check command: `npm run check`. Dev skill: `fore-dev`.
+- Plan: `dev/backlog/README.md`, then only the file for the task at hand. Its "State" section is the project state, and "Next step" in the index is the **Next** line. New ideas go in the backlog.
+- Touch only the files the step lists.
+
+Project docs (architecture, ADRs, README) are committed; backlogs, reviews and other process notes go in `dev/`.
