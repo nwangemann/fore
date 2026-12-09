@@ -87,10 +87,17 @@ Version 1.0.0. Everything a browser and CI can show has been checked: every sect
 
 fore! was built largely by an AI coding agent, steered by project instructions, a skill, ADRs and a backlog of session-sized steps. [docs/ai-workflow.md](docs/ai-workflow.md) explains how, and what was verified by the agent versus left to a person.
 
+## Data
+
+| Source                                                                                  | What the app uses it for                                                               | Terms                                                                        |
+| --------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| [Open-Meteo](https://open-meteo.com/) forecast, archive, air-quality and geocoding APIs | Forecast, seasonal normals, air quality and pollen, place search (names from GeoNames) | CC BY 4.0, free for non-commercial use without a key; credited in the footer |
+| [US National Weather Service](https://www.weather.gov/)                                 | Active watches and warnings in the US                                                  | US government work, public domain                                            |
+
+Both are fetched live in the browser with no key; the last forecast is kept on the device. Details are in [docs/data-sources.md](docs/data-sources.md).
+
 ## Credits and licence
 
-- Weather, air quality, pollen, seasonal normals and place search by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0; place names from GeoNames).
-- Alerts by the [US National Weather Service](https://www.weather.gov/) (public domain).
 - Weather icons by [Meteocons](https://github.com/basmilius/meteocons) by Bas Milius (MIT), see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Sources and terms: [docs/data-sources.md](docs/data-sources.md). fore! is [MIT licensed](LICENSE).
