@@ -32,7 +32,7 @@ fore! presents a forecast in golf terms. For one saved place it shows whether to
 
 ## Stack
 
-Expo SDK 58 and Expo Router (web first; iOS and Android build from the same code but are untested), React 19, React Native Web, TypeScript, TanStack Query with a persisted cache, zustand, react-native-svg with vendored Meteocons icons. Jest (`jest-expo`) and Playwright for tests, ESLint, Prettier, Husky and commitlint, GitHub Actions for CI.
+Expo SDK 58 and Expo Router (web first; iOS and Android build from the same code but are untested), React 19, React Native Web, TypeScript, TanStack Query with a persisted cache, zustand, react-native-svg with vendored Meteocons icons. Jest (`jest-expo`) and Playwright for tests, ESLint and Prettier.
 
 ## Architecture
 
@@ -66,26 +66,18 @@ flowchart TB
 - **Layered tests.** Unit tests in `src/core` where mistakes hide (scoring, outlook, parsing, AQI, speech); service tests against recorded API responses, so a changed field fails a test; and a Playwright smoke test of the web export with the same fixtures, a pinned clock and every outside request blocked.
 - **The course follows the weather** ([ADR 11](docs/adr/0011-course-variants.md)). One pure function picks day, night, frost or storm from the current sky; the stripes and hero follow it from the dashboard's own forecast query, so it costs no extra request. Every palette was checked for 4.5:1 contrast.
 
-## Run and test
+## Run it
 
 Needs Node 22.13+, 24.3+ or 26+.
 
 ```bash
 npm install
 npm run web        # dashboard at http://localhost:8081
-npm run check      # types, lint, formatting, unit and service tests, docs check
-npm run test:e2e   # Playwright smoke test; first run: npx playwright install --only-shell chromium
 ```
-
-CI runs `check` and `e2e` on every push and pull request; green pushes to `main` deploy the live demo to GitHub Pages ([ADR 12](docs/adr/0012-github-pages-demo.md)). More in [docs/README.md](docs/README.md).
 
 ## Status
 
-Version 1.0.0. Everything a browser and CI can show has been checked: every section at desktop and phone widths against the live APIs, place search, alerts, error and offline states, a keyboard-only walk and contrast in every course variant. Not yet checked: "Use my location" with the browser prompt allowed, a real phone, a VoiceOver pass, the nowcast line and AQI peak warning in real weather (unit-tested only), and the iOS and Android builds.
-
-## Built with an AI agent
-
-fore! was built largely by an AI coding agent, steered by project instructions, a skill, ADRs and a backlog of session-sized steps. [docs/ai-workflow.md](docs/ai-workflow.md) explains how, and what was verified by the agent versus left to a person.
+Version 1.0.0, for the web. Not yet tried: "Use my location" with the browser's prompt allowed, a real phone, a screen reader pass with VoiceOver, and the iOS and Android builds.
 
 ## Data
 
@@ -95,6 +87,12 @@ fore! was built largely by an AI coding agent, steered by project instructions, 
 | [US National Weather Service](https://www.weather.gov/)                                 | Active watches and warnings in the US                                                  | US government work, public domain                                            |
 
 Both are fetched live in the browser with no key; the last forecast is kept on the device. Details are in [docs/data-sources.md](docs/data-sources.md).
+
+## Docs
+
+- [Docs index, with checks and tests](docs/README.md)
+- [Architecture](docs/architecture.md) and [decisions](docs/adr/)
+- [How it was built with an AI agent](docs/ai-workflow.md)
 
 ## Credits and licence
 

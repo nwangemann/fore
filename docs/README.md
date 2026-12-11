@@ -10,6 +10,10 @@ Live demo: https://nwangemann.github.io/fore/
 4. `npm run check` runs before every commit (pre-commit hook) and in CI.
 5. `npm run test:e2e` runs the end-to-end smoke test. First run: `npx playwright install --only-shell chromium`.
 
+CI runs `check` and `e2e` on every push and pull request; green pushes to `main` deploy the live demo to GitHub Pages ([ADR 12](adr/0012-github-pages-demo.md)).
+
+`check` also reads the root README and fails on development detail there (commands like these, CI, release steps, agent files): that belongs in this file.
+
 ## Index
 
 - [Architecture](architecture.md): folders, data flow, features, testing and CI

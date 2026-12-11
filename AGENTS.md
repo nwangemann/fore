@@ -15,3 +15,4 @@ Expo changes every SDK release, so do not code from memory. Before using an Expo
 - Network calls live in `src/services`; parsing and rules live in `src/core`.
 - `ios/` and `android/` are generated. Never edit them; use `app.json` and config plugins.
 - Every data source must be free and keyless, or the key must stay off the client. Record each source in `docs/data-sources.md`.
+- `README.md` is the front page, for visitors and users only: what the project is, what it does, how to use and run it, data credits, known limits in a user's words, docs links, licence. Checks, tests, CI, release steps, upkeep scripts, debug flags, repository layout, and anything about agents, plans or how something was verified go in `docs/README.md`, never in the README. `docs:check` enforces it: fix the README, do not loosen the check.
